@@ -1,3 +1,3 @@
-enum UserRole { admin, waiter, kitchen_manager, supplier, manager }
+enum UserRole { admin, user }
 
 enum LoginSource { google, apple }

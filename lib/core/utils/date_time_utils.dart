@@ -4,11 +4,7 @@ import 'package:intl/intl.dart';
 const String dateTimeFormatPattern = 'dd/MM/yyyy';
 
 extension DateTimeExtension on DateTime {
-  /// Return a string representing [date] formatted according to our locale
-  String format([
-    String pattern = dateTimeFormatPattern,
-    String? locale,
-  ]) {
+  String format([String pattern = dateTimeFormatPattern, String? locale]) {
     if (locale != null && locale.isNotEmpty) {
       initializeDateFormatting(locale);
     }
@@ -44,18 +40,14 @@ int calculateAge(DateTime birthDate) {
 }
 
 int calculateAgeFromString(String birthDateString) {
-  // Split the birthDateString into day, month, and year
   List<String> parts = birthDateString.split('/');
 
-  // Parse the day, month, and year as integers
   int day = int.parse(parts[0]);
   int month = int.parse(parts[1]);
   int year = int.parse(parts[2]);
 
-  // Create a DateTime object from the parsed values
   DateTime birthDate = DateTime(year, month, day);
 
-  // Call the calculateAge function with the parsed DateTime object
   return calculateAge(birthDate);
 }
 
